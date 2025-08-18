@@ -1,0 +1,56 @@
+<odoo>
+    <data>
+
+        <!-- ========================= SALES ========================= -->
+        <record id="view_order_form_uom_qty_precision" model="ir.ui.view">
+            <field name="name">sale.order.form.uom.qty.precision</field>
+            <field name="model">sale.order</field>
+            <field name="inherit_id" ref="sale.view_order_form"/>
+            <field name="arch" type="xml">
+                <!-- Sale Order Line Form -->
+                <xpath expr="//field[@name='order_line']/list/field[@name='product_uom_qty']" position="attributes">
+                    <attribute name="digits">[42, 3]</attribute>
+                </xpath>
+
+            </field>
+        </record>
+
+        <!-- ========================= PURCHASE ========================= -->
+        <record id="view_purchase_order_form_uom_qty_precision" model="ir.ui.view">
+            <field name="name">purchase.order.form.uom.qty.precision</field>
+            <field name="model">purchase.order</field>
+            <field name="inherit_id" ref="purchase.purchase_order_form"/>
+            <field name="arch" type="xml">
+                <xpath expr="//field[@name='order_line']/list/field[@name='product_qty']" position="attributes">
+                    <attribute name="digits">[42, 3]</attribute>
+                </xpath>
+            </field>
+        </record>
+
+        <!-- ========================= INVENTORY (Stock Picking) ========================= -->
+        <record id="view_picking_form_uom_qty_precision" model="ir.ui.view">
+            <field name="name">stock.picking.form.uom.qty.precision</field>
+            <field name="model">stock.picking</field>
+            <field name="inherit_id" ref="stock.view_picking_form"/>
+            <field name="arch" type="xml">
+                <xpath expr="//field[@name='move_ids_without_package']/list/field[@name='quantity']" position="attributes">
+                    <attribute name="digits">[42, 3]</attribute>
+                </xpath>
+            </field>
+        </record>
+
+        <!-- ========================= ACCOUNTING (Invoices/Bills) ========================= -->
+        <record id="view_move_form_uom_qty_precision" model="ir.ui.view">
+            <field name="name">account.move.form.uom.qty.precision</field>
+            <field name="model">account.move</field>
+            <field name="inherit_id" ref="account.view_move_form"/>
+            <field name="arch" type="xml">
+                <xpath expr="//field[@name='invoice_line_ids']/list/field[@name='quantity']"
+                       position="attributes">
+                    <attribute name="digits">[42, 3]</attribute>
+                </xpath>
+            </field>
+        </record>
+
+    </data>
+</odoo>
